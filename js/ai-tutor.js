@@ -90,6 +90,8 @@
     const r = wrap.getBoundingClientRect();
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top };
     moved = false;
+    // tangkap pointer agar gerakan jari/mouse tetap terbaca walau keluar dari tombol (penting di HP)
+    try { toggle.setPointerCapture(e.pointerId); } catch (_) {}
   });
 
   window.addEventListener("pointermove", (e) => {
