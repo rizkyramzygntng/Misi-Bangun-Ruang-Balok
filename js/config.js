@@ -36,8 +36,6 @@ MB.MISSION_META = [
   { id: "story", tag: "Spesial", color: "var(--green)", icon: "fa-magnifying-glass", title: "Detektif Soal Cerita", sub: "Soal cerita balok", desc: "Tandai kata kunci pada soal cerita agar tidak salah memilih rumus.", cta: "Mulai misi" },
 ];
 
-/* URL backend Tutor AI.
-   Jika frontend di-host di GitHub Pages, isi dengan URL Netlify Function milikmu, contoh:
-   "https://NAMA-SITUS.netlify.app/.netlify/functions/tutor"
-   Jika frontend dan function sama-sama di Netlify, biarkan kosong. */
-window.TUTOR_API_URL = "";
+/* URL backend Tutor AI (Netlify Function).
+   Frontend di GitHub Pages memanggil server ini, dan API key tetap aman di Netlify. */
+window.TUTOR_API_URL = "https://misi-bangun-ruang-balok.netlify.app/.netlify/functions/tutor";
