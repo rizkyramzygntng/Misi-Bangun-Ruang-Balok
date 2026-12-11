@@ -1,10 +1,8 @@
 /* =========================================================
    MISI BALOK — components.css
-   Komponen dasar yang dipakai di seluruh aplikasi
-   (kartu, tombol, tab, input, menu, modal, toast).
+   Komponen dasar: kartu, tombol, tab, input, menu, modal, toast,
+   dan tombol Tutor AI yang bisa digeser.
    ========================================================= */
-
-.hidden { display: none !important; }
 
 .card {
   background: var(--surface);
@@ -123,9 +121,9 @@
 .toast.is-out { opacity: 0; transform: translateY(-8px); }
 
 /* ---------- Tutor AI: tombol bisa digeser ---------- */
-.ai-tutor__toggle{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
-.ai-tutor.is-dragging .ai-tutor__toggle{cursor:grabbing}
-@media(min-width:601px){
-  .ai-tutor--below .ai-tutor__panel{top:64px;bottom:auto}
-  .ai-tutor--left .ai-tutor__panel{left:0;right:auto}
+.ai-tutor__toggle { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.ai-tutor.is-dragging .ai-tutor__toggle { cursor: grabbing; }
+@media (min-width: 601px) {
+  .ai-tutor--below .ai-tutor__panel { top: 64px; bottom: auto; }
+  .ai-tutor--left .ai-tutor__panel { left: 0; right: auto; }
 }
