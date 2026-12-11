@@ -1,4 +1,128 @@
-/* Tombol Tanya AI bisa digeser */
+/* =========================================================
+   MISI BALOK — components.css
+   Komponen dasar yang dipakai di seluruh aplikasi
+   (kartu, tombol, tab, input, menu, modal, toast).
+   ========================================================= */
+
+.hidden { display: none !important; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+.stack { display: flex; flex-direction: column; gap: 14px; }
+
+/* ---------- tombol ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 18px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+  font: inherit; font-weight: 800; cursor: pointer;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.1); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn--primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); border-color: transparent; color: #fff; }
+.btn--gold { background: linear-gradient(135deg, #fbbf24, #f59e0b); border-color: transparent; color: #1a1200; }
+.btn--ghost { background: transparent; }
+.btn--lg { padding: 14px 24px; font-size: 1rem; }
+.btn--sm { padding: 6px 12px; font-size: 0.85rem; }
+.btn--block { width: 100%; }
+.btn small { font-weight: 600; opacity: 0.8; }
+
+/* ---------- tab masuk / daftar ---------- */
+.tabs {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 5px;
+  border-radius: 999px; background: var(--surface); border: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.tab {
+  padding: 9px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--muted); font: inherit; font-weight: 800; cursor: pointer;
+}
+.tab.is-active { background: var(--primary); color: #fff; }
+
+/* ---------- form ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 0.9rem; color: var(--muted); }
+.input {
+  width: 100%; padding: 11px 14px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(7, 10, 24, 0.55); color: var(--text);
+  font: inherit;
+}
+.input::placeholder { color: var(--faint); }
+.input:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+.input-wrap { position: relative; display: flex; }
+.input-wrap .input { padding-right: 46px; }
+.eye {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: 0; color: var(--muted); cursor: pointer; padding: 8px;
+}
+.slider-row { display: flex; flex-direction: column; gap: 6px; font-weight: 700; color: var(--muted); }
+.toggle { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--muted); }
+
+/* ---------- umpan balik ---------- */
+.feedback { padding: 12px 14px; border-radius: 12px; font-size: 0.92rem; line-height: 1.5; }
+.feedback.ok { background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.4); color: #a7f3d0; }
+.feedback.bad { background: rgba(251, 113, 133, 0.12); border: 1px solid rgba(251, 113, 133, 0.4); color: #fecdd3; }
+
+/* ---------- menu pengguna ---------- */
+.user-menu { position: relative; }
+.menu {
+  position: absolute; right: 0; top: calc(100% + 8px); min-width: 250px; z-index: 150;
+  display: flex; flex-direction: column; gap: 6px; padding: 10px;
+  background: var(--bg1); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow);
+}
+.menu__note { font-size: 0.8rem; color: var(--muted); padding: 4px 6px; }
+.menu__row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px; font-weight: 700; font-size: 0.9rem; }
+.menu__item {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px;
+  background: none; border: 0; color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+}
+.menu__item:hover { background: var(--surface-2); }
+.menu__item i { width: 18px; text-align: center; color: var(--primary); }
+.menu__item--danger, .menu__item--danger i { color: var(--rose); }
+
+/* ---------- modal ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 20px;
+  background: rgba(3, 5, 15, 0.7); backdrop-filter: blur(4px);
+}
+.modal__box {
+  width: min(440px, 100%); padding: 22px; border-radius: var(--radius);
+  background: var(--bg1); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.modal__head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.modal__head h4 { font-family: var(--font-head); font-size: 1.15rem; }
+.modal__icon {
+  width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: rgba(139, 108, 255, 0.2); color: var(--primary);
+}
+.modal__body { color: var(--muted); line-height: 1.55; margin-bottom: 18px; }
+.modal__actions { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+/* ---------- toast (notifikasi) ---------- */
+.toast-host {
+  position: fixed; top: 78px; right: 16px; z-index: 300; pointer-events: none;
+  display: flex; flex-direction: column; gap: 10px; max-width: min(360px, calc(100vw - 32px));
+}
+.toast {
+  display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px;
+  background: var(--bg1); border: 1px solid var(--border); box-shadow: var(--shadow);
+  font-weight: 700; font-size: 0.92rem;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.toast i { color: var(--cyan); }
+.toast.is-gold { border-color: rgba(251, 191, 36, 0.55); }
+.toast.is-gold i { color: var(--amber); }
+.toast.is-bad { border-color: rgba(251, 113, 133, 0.6); }
+.toast.is-bad i { color: var(--rose); }
+.toast.is-out { opacity: 0; transform: translateY(-8px); }
+
+/* ---------- Tutor AI: tombol bisa digeser ---------- */
 .ai-tutor__toggle{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .ai-tutor.is-dragging .ai-tutor__toggle{cursor:grabbing}
 @media(min-width:601px){
