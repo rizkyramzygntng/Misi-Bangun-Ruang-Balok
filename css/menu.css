@@ -1,4 +1,4 @@
-/* MISI BALOK — menu.css : tampilan baru layar awal */
+/* MISI BALOK — menu.css : tampilan layar awal (login) */
 .auth { display: flex; padding: 20px; }
 .auth__wrap {
   margin: auto; width: 100%; max-width: 980px;
