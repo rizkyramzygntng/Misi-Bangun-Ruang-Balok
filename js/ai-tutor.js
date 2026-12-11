@@ -1,16 +1,19 @@
-/* Tutor AI Balok — frontend chat, API key tetap di server */
+/* Tutor AI Balok — frontend chat + tombol yang bisa digeser. API key tetap di server. */
 (function () {
   const $ = (id) => document.getElementById(id);
+  const wrap = $("aiTutor");
   const panel = $("aiTutorPanel");
   const toggle = $("aiTutorToggle");
   const close = $("aiTutorClose");
   const form = $("aiTutorForm");
   const input = $("aiTutorInput");
   const messagesEl = $("aiTutorMessages");
-  if (!panel || !form) return;
+  if (!wrap || !panel || !toggle || !form) return;
 
   const history = [];
   let busy = false;
+  const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+  const isSmall = () => window.innerWidth <= 600;
 
   function addMessage(role, content, typing = false) {
     const row = document.createElement("div");
@@ -69,11 +72,74 @@
     }
   }
 
+  /* ----- Panel menyesuaikan posisi tombol ----- */
+  function placePanel() {
+    wrap.classList.remove("ai-tutor--below", "ai-tutor--left");
+    if (isSmall()) return;
+    const r = wrap.getBoundingClientRect();
+    if (r.top < 620) wrap.classList.add("ai-tutor--below"); // tombol dekat atas: panel ke bawah
+    if (r.right < 400) wrap.classList.add("ai-tutor--left"); // tombol dekat kiri: panel rata kiri
+  }
+
+  /* ----- Tombol bisa digeser ----- */
+  let drag = null;
+  let moved = false;
+
+  toggle.addEventListener("pointerdown", (e) => {
+    if (e.button > 0) return;
+    const r = wrap.getBoundingClientRect();
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, left: r.left, top: r.top };
+    moved = false;
+  });
+
+  window.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (!moved && Math.hypot(dx, dy) < 6) return; // anggap klik biasa jika gerakannya kecil
+    if (!moved) {
+      moved = true;
+      wrap.classList.add("is-dragging");
+    }
+    const w = wrap.offsetWidth;
+    const h = wrap.offsetHeight;
+    wrap.style.left = clamp(drag.left + dx, 6, window.innerWidth - w - 6) + "px";
+    wrap.style.top = clamp(drag.top + dy, 6, window.innerHeight - h - 6) + "px";
+    wrap.style.right = "auto";
+    wrap.style.bottom = "auto";
+    placePanel();
+  });
+
+  function endDrag(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    drag = null;
+    wrap.classList.remove("is-dragging");
+    placePanel();
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  // Jika layar diubah ukurannya, tombol dijaga tetap di dalam layar
+  window.addEventListener("resize", () => {
+    if (!wrap.style.left) return;
+    const w = wrap.offsetWidth;
+    const h = wrap.offsetHeight;
+    wrap.style.left = clamp(parseFloat(wrap.style.left), 6, window.innerWidth - w - 6) + "px";
+    wrap.style.top = clamp(parseFloat(wrap.style.top), 6, window.innerHeight - h - 6) + "px";
+    placePanel();
+  });
+
   toggle.addEventListener("click", () => {
+    if (moved) { // setelah digeser, jangan langsung membuka panel
+      moved = false;
+      return;
+    }
     panel.classList.toggle("hidden");
     if (!panel.classList.contains("hidden")) input.focus();
   });
+
   close.addEventListener("click", () => panel.classList.add("hidden"));
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     sendMessage(input.value);
